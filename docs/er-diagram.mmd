@@ -1,0 +1,49 @@
+erDiagram
+    TARIFFS ||--o{ SUBSCRIBERS : assigns
+    SUBSCRIBERS ||--o{ CDR_EVENTS : generates
+    SUBSCRIBERS ||--o{ TOPUPS : makes
+    SUBSCRIBERS ||--o{ FRAUD_ALERTS : triggers
+
+    TARIFFS {
+        int tariff_id PK
+        varchar name
+        numeric monthly_fee
+        int included_minutes
+    }
+
+    SUBSCRIBERS {
+        bigint subscriber_id PK
+        varchar phone_hash
+        int tariff_id FK
+        timestamp registered_at
+        varchar kyc_status
+    }
+
+    CDR_EVENTS {
+        bigserial event_id PK
+        bigint subscriber_id FK
+        varchar event_type
+        varchar counterparty_hash
+        varchar cell_id
+        int duration_sec
+        numeric cost_amount
+        timestamp event_ts
+    }
+
+    TOPUPS {
+        bigserial topup_id PK
+        bigint subscriber_id FK
+        numeric amount
+        varchar channel
+        varchar status
+        timestamp created_at
+    }
+
+    FRAUD_ALERTS {
+        bigserial alert_id PK
+        bigint subscriber_id FK
+        varchar rule_code
+        numeric risk_score
+        timestamp detected_at
+        varchar status
+    }
